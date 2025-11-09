@@ -1,36 +1,122 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+Performance-Critical Data Visualization Dashboard (Next.js)
 
-## Getting Started
+This is a high-performance, real-time data visualization dashboard built with Next.js 14 (App Router) and TypeScript. It is designed to render and update over 10,000 data points at 60fps without using any third-party charting libraries, relying on a custom-built HTML5 Canvas rendering engine.
 
-First, run the development server:
+This project was built to meet specific performance and technical requirements, focusing on React's concurrent features, efficient state management, and direct canvas manipulation.
 
-```bash
+🚀 Features
+
+Real-time Data Stream: Simulates a live data feed updating every 100ms.
+
+Multiple Chart Types: Custom-built charts for maximum performance:
+
+Line Chart: Optimized for 10,000+ points.
+
+Bar Chart: Aggregates data into visible bins.
+
+Scatter Plot: Renders thousands of individual data points.
+
+Heatmap: Visualizes data density over time and value.
+
+Interactive Controls:
+
+Zoom: Use the mouse wheel on the Line Chart to zoom in and out.
+
+Pan: Click and drag on the Line Chart to pan the view window.
+
+Dynamic Filtering: Filter the entire dashboard by time range (1m, 5m, 1h) or by data category.
+
+Virtualized Data Table: A "windowed" list component that renders only the visible rows, allowing it to smoothly display 10,000+ table entries.
+
+Performance Monitoring: A live FPS counter to monitor UI performance.
+
+Responsive Design: Built with Tailwind CSS to work across desktop, tablet, and mobile.
+
+🛠 Technical Stack
+
+Framework: Next.js 14 (App Router)
+
+Language: TypeScript
+
+UI: React 19
+
+Rendering: HTML5 Canvas API (for all charts)
+
+Styling: Tailwind CSS
+
+State Management: React Hooks (useState, useContext, useMemo, useCallback)
+
+🏁 Getting Started
+
+1. Installation
+
+Clone the repository and install the dependencies:
+
+git clone <your-repo-url>
+cd performance-dashboard
+npm install
+
+
+2. Running the Development Server
+
+Run the development server:
+
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Open http://localhost:3000/dashboard in your browser to see the application.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+🧪 Performance Testing
 
-## Learn More
+This application is built for speed. Here’s how you can test it:
 
-To learn more about Next.js, take a look at the following resources:
+Run the app:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+npm run dev
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
-## Deploy on Vercel
+Monitor the FPS Counter: Observe the built-in FPS counter in the top-right corner. It should remain stable, ideally near 60fps, even as data updates.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Use Browser DevTools:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Open your browser's Developer Tools (F12 or Cmd+Opt+I).
+
+Go to the "Performance" tab and record a 10-second profile while interacting with the app.
+
+Check for any long tasks (red-flagged tasks) or frame drops.
+
+Use the "Performance monitor" tab to see live CPU usage and JS heap size (memory).
+
+Stress Test:
+
+Interact with the filters.
+
+Zoom and pan the Line Chart rapidly.
+
+Scroll quickly up and down the virtualized data table.
+
+Observe that interactions remain smooth and responsive.
+
+💡 Next.js Specific Optimizations
+
+App Router: The project uses the Next.js App Router for all routing and layouts.
+
+Server Components (RSC): The main page (app/dashboard/page.tsx) is a Server Component. It fetches the initialData on the server, which provides a fast first-paint before the client-side JavaScript loads.
+
+Client Components: All interactive UI (charts, providers, hooks) are marked with 'use client' to hydrate and run in the browser.
+
+Global State with Context: A single DataProvider (/components/providers/DataProvider.tsx) uses React Context to hold the global data array and filter state, making it available to all components without prop-drilling.
+
+Component-Based Architecture: The app is split into logical components (charts, controls, ui, hooks) which allows Next.js to code-split effectively, reducing the initial JavaScript payload.
+
+🖥️ Browser Compatibility
+
+This project is designed for modern browsers that fully support the HTML5 Canvas API and ES2020+ JavaScript features.
+
+Google Chrome (latest)
+
+Mozilla Firefox (latest)
+
+Safari (latest)
+
+Microsoft Edge (latest)
